@@ -19,11 +19,13 @@ def register_toploker() -> None:
             item = {
                 "title": r["title"], "url": r["job_url"], "job_id": r["job_id"],
                 "location": r["location"], "company": r["company"],
-                "job_type": r["job_type"], "job_level": r["job_level"],
-                "description": r["description"],
+                "job_type": r["job_type"], "description": r["description"],
+                "date_posted": r["date_posted"], "is_remote": r["is_remote"],
+                "job_function": r["job_function"],
             }
-            for kolom in ("employment_type", "work_arrangement",
-                          "experience_range", "raw_salary", "listing_type"):
+            for kolom in ("employment_type", "work_arrangement", "raw_salary",
+                          "company_logo", "min_amount", "max_amount",
+                          "currency", "interval"):
                 if r.get(kolom) is not None:
                     item[kolom] = r[kolom]
             keluar.append(item)
@@ -36,10 +38,7 @@ def register_toploker() -> None:
         company_url="https://toploker.com",
         enrich=False,
         verified=True, tags={"aggregator", "id"},
-        notes="Pakai endpoint /rekomendasi/daftar (offset kelipatan 8), "
-              "BUKAN /loker/daftar yang diblokir diam-diam. ~11.000 loker "
-              "total, tapi offset 0-16 didominasi satu perusahaan "
-              "(BukuWarung) -- keragaman baru muncul mulai offset ~24. "
-              "Judul kartu SELALU terpotong tampilannya -- judul lengkap "
-              "diambil dari slug URL, bukan span tampilan.",
+        notes="Situs baru (Next.js, Des 2026): /loker?halaman=N, ±12 kartu "
+              "per halaman, ±1.069 halaman. Data diambil dari payload RSC "
+              "(self.__next_f), bukan dari HTML kartu.",
     ))
