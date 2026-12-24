@@ -244,3 +244,5 @@ from .remote_site import register_remote_boards  # noqa: E402
 register_remote_boards()
 
                                # ← dan ini
+from .ats_global_site import register_ats_global  # noqa: E402
+register_ats_global()
