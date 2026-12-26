@@ -246,3 +246,6 @@ register_remote_boards()
                                # ← dan ini
 from .ats_global_site import register_ats_global  # noqa: E402
 register_ats_global()
+
+from .blogger_site import register_blogger  # noqa: E402
+register_blogger()
